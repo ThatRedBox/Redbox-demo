@@ -1,0 +1,780 @@
+[
+    {
+        "id": "9815eacab722db89",
+        "type": "tab",
+        "label": "Redbox-essentials",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "161ae34be71e4bfc",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "none",
+        "navigationStyle": "none",
+        "titleBarStyle": "hidden",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "89f4ac9355e2e62c",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094CE",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "66163d6146149160",
+        "type": "ui-page",
+        "name": "Dashboard",
+        "ui": "161ae34be71e4bfc",
+        "path": "/Dashboard",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "89f4ac9355e2e62c",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "false",
+        "disabled": "true"
+    },
+    {
+        "id": "1dbf6c438c808e31",
+        "type": "ui-group",
+        "name": "Digital Input",
+        "page": "66163d6146149160",
+        "width": "12",
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "1817178908f18eba",
+        "type": "ui-group",
+        "name": "Analog Input",
+        "page": "66163d6146149160",
+        "width": "12",
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "520b459dd3ec5047",
+        "type": "ui-group",
+        "name": "Settings",
+        "page": "66163d6146149160",
+        "width": "12",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "cc78b2114f2c8a40",
+        "type": "edgeberry_device_device",
+        "z": "9815eacab722db89",
+        "name": "",
+        "x": 270,
+        "y": 100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d92ba1048dfd95f4",
+        "type": "inject",
+        "z": "9815eacab722db89",
+        "name": "App info",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "info",
+        "payload": "{\"name\":\"Freya\",\"version\":\"v0.4.0\",\"description\":\"Node-RED on Redbox\",\"routes\":[{\"label\":\"Dashboard\",\"path\":\"/dashboard\",\"icon\":\"fa-chart-line\",\"default\":true},{\"label\":\"Editor\",\"icon\":\"fa-pencil\",\"path\":\"/editor\"},{\"label\":\"Repository\",\"path\":\"https://github.com/ThatRedBox\",\"icon\":\"fa-brands fa-github\",\"target\":\"tab\"}]}",
+        "payloadType": "json",
+        "x": 120,
+        "y": 100,
+        "wires": [
+            [
+                "cc78b2114f2c8a40"
+            ]
+        ]
+    },
+    {
+        "id": "3b7c3b74d283b2e5",
+        "type": "edgeberry_device_status",
+        "z": "9815eacab722db89",
+        "name": "",
+        "section": "all",
+        "onlyOnChange": true,
+        "x": 270,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "860df50ecfb8fc22",
+        "type": "inject",
+        "z": "9815eacab722db89",
+        "name": "App status",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "status",
+        "payload": "{\"level\":\"ok\"}",
+        "payloadType": "json",
+        "x": 130,
+        "y": 180,
+        "wires": [
+            [
+                "3b7c3b74d283b2e5"
+            ]
+        ]
+    },
+    {
+        "id": "ed547fbcbd98f867",
+        "type": "rpi-gpio in",
+        "z": "9815eacab722db89",
+        "name": "Digital 2",
+        "pin": "13",
+        "intype": "tri",
+        "debounce": "25",
+        "read": true,
+        "bcm": true,
+        "x": 100,
+        "y": 380,
+        "wires": [
+            [
+                "fe14c70378609988",
+                "211b4d25c8ced8fc",
+                "7476235b639c8ae5",
+                "3292ec84e5a97d0a",
+                "b567799a5b45bd38"
+            ]
+        ]
+    },
+    {
+        "id": "75294e5ae034b427",
+        "type": "rpi-gpio out",
+        "z": "9815eacab722db89",
+        "name": "Digital 3",
+        "pin": "21",
+        "set": true,
+        "level": "0",
+        "freq": "",
+        "out": "out",
+        "bcm": true,
+        "x": 1060,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "fe14c70378609988",
+        "type": "function",
+        "z": "9815eacab722db89",
+        "name": "Invert",
+        "func": "msg.payload = !msg.payload;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 870,
+        "y": 400,
+        "wires": [
+            [
+                "75294e5ae034b427"
+            ]
+        ]
+    },
+    {
+        "id": "211b4d25c8ced8fc",
+        "type": "rpi-gpio out",
+        "z": "9815eacab722db89",
+        "name": "Digital 4",
+        "pin": "25",
+        "set": true,
+        "level": "0",
+        "freq": "",
+        "out": "out",
+        "bcm": true,
+        "x": 880,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "36c190767da4b5af",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Edgeberry Platform",
+        "info": "",
+        "x": 110,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "e6cd8b56d3da16d7",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Digital Input",
+        "info": "",
+        "x": 90,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "7476235b639c8ae5",
+        "type": "ui-gauge",
+        "z": "9815eacab722db89",
+        "name": "Motion detection indicator",
+        "group": "1dbf6c438c808e31",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "2",
+        "height": 3,
+        "gtype": "gauge-34",
+        "gstyle": "rounded",
+        "title": "",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#ffffff",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "1",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "1",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 330,
+        "y": 340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3292ec84e5a97d0a",
+        "type": "function",
+        "z": "9815eacab722db89",
+        "name": "to status",
+        "func": "let statusmsg = {}\n\nif( msg.payload > 0 ){\n    statusmsg.topic = \"status\";\n    statusmsg.payload = {\n        \"level\":\"emergency\",\n        \"message\": \"Motion detected!\"\n    }\n}\nelse {\n    statusmsg.topic = \"status\";\n    statusmsg.payload = {\n        \"level\":\"ok\"\n    }\n}\nreturn statusmsg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 540,
+        "wires": [
+            [
+                "3088656007e714bb"
+            ]
+        ]
+    },
+    {
+        "id": "b567799a5b45bd38",
+        "type": "ui-chart",
+        "z": "9815eacab722db89",
+        "group": "1dbf6c438c808e31",
+        "name": "Monitor",
+        "label": "",
+        "order": 2,
+        "chartType": "bar",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "category",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "1",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": false,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#eb3a3a",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "10",
+        "height": "3",
+        "className": "",
+        "interpolation": "linear",
+        "x": 280,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "197823ed516a456c",
+        "type": "pimcp3008",
+        "z": "9815eacab722db89",
+        "name": "",
+        "dev": "3008",
+        "pin": 0,
+        "dnum": 0,
+        "bus": 0,
+        "x": 380,
+        "y": 800,
+        "wires": [
+            [
+                "f4708957e6aab555",
+                "1e0039f0360587ec",
+                "2d2d68e82a67c6ef"
+            ]
+        ]
+    },
+    {
+        "id": "f4708957e6aab555",
+        "type": "ui-chart",
+        "z": "9815eacab722db89",
+        "group": "1817178908f18eba",
+        "name": "Analog chart",
+        "label": "",
+        "order": 2,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "1024",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "false",
+        "pointRadius": 4,
+        "showLegend": false,
+        "removeOlder": "15",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#eb3a3a",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "10",
+        "height": "3",
+        "className": "",
+        "interpolation": "smooth",
+        "x": 630,
+        "y": 840,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3780e0313ac5b421",
+        "type": "inject",
+        "z": "9815eacab722db89",
+        "name": "Trigger Pulse",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "0.5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 120,
+        "y": 800,
+        "wires": [
+            [
+                "197823ed516a456c"
+            ]
+        ]
+    },
+    {
+        "id": "1e0039f0360587ec",
+        "type": "ui-gauge",
+        "z": "9815eacab722db89",
+        "name": "Analog Gauge",
+        "group": "1817178908f18eba",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "2",
+        "height": "3",
+        "gtype": "gauge-34",
+        "gstyle": "rounded",
+        "title": "",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#ffffff",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "150",
+                "color": "#c8c8c8",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "300",
+                "color": "#969696",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "450",
+                "color": "#5a5a5a",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "600",
+                "color": "#1e1e1e",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "768",
+                "color": "#eb3a3a",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "1024",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 640,
+        "y": 800,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b17d94205b239af5",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Analog Input",
+        "info": "",
+        "x": 90,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "fb0dcb171b599e2d",
+        "type": "ui-switch",
+        "z": "9815eacab722db89",
+        "name": "Alarm",
+        "label": "Alarm",
+        "group": "520b459dd3ec5047",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "decouple": false,
+        "topic": "enable",
+        "topicType": "str",
+        "style": "",
+        "className": "redbox-switch",
+        "layout": "row-left-swapped",
+        "clickableArea": "switch",
+        "onvalue": "{\"enable\":true}",
+        "onvalueType": "json",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "{\"enable\":false}",
+        "offvalueType": "json",
+        "officon": "",
+        "offcolor": "",
+        "x": 410,
+        "y": 580,
+        "wires": [
+            [
+                "3088656007e714bb"
+            ]
+        ]
+    },
+    {
+        "id": "29928e336821cdb0",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Settings",
+        "info": "",
+        "x": 80,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "d2bb56ab943941e8",
+        "type": "edgeberry_device_status",
+        "z": "9815eacab722db89",
+        "name": "Status alarm",
+        "section": "all",
+        "onlyOnChange": true,
+        "x": 770,
+        "y": 560,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3088656007e714bb",
+        "type": "function",
+        "z": "9815eacab722db89",
+        "name": "enabled?",
+        "func": "if (msg.topic === \"enable\") {\n    context.set(\"enabled\", msg.payload.enable, \"file\");\n    return null;\n}\n\nreturn context.get(\"enabled\", \"file\") ? msg : null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 580,
+        "y": 560,
+        "wires": [
+            [
+                "d2bb56ab943941e8"
+            ]
+        ]
+    },
+    {
+        "id": "213736a4f709103f",
+        "type": "ui-template",
+        "z": "9815eacab722db89",
+        "group": "",
+        "page": "",
+        "ui": "161ae34be71e4bfc",
+        "name": "Switch color",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": ".redbox-switch .v-selection-control--dirty .v-switch__track {\n    background-color: #EB3A3A !important;\n    opacity: 1 !important;\n}\n\n.redbox-switch .v-selection-control--dirty .v-switch__thumb {\n    background-color: #EB3A3A !important;\n}",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "site:style",
+        "className": "",
+        "x": 390,
+        "y": 680,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d967aa32dbc7032b",
+        "type": "rpi-gpio in",
+        "z": "9815eacab722db89",
+        "name": "Digital 5",
+        "pin": "23",
+        "intype": "tri",
+        "debounce": "25",
+        "read": true,
+        "bcm": true,
+        "x": 100,
+        "y": 580,
+        "wires": [
+            [
+                "5821b792dc7e2570"
+            ]
+        ]
+    },
+    {
+        "id": "2d2d68e82a67c6ef",
+        "type": "function",
+        "z": "9815eacab722db89",
+        "name": "Switch control",
+        "func": "const HIGH = 620;   // switch ON above this\nconst LOW  = 400;   // switch OFF below this\n\nlet state = context.get(\"state\") ?? false;\nconst v = Number(msg.payload);\n\nif (!state && v >= HIGH)      state = true;\nelse if (state && v <= LOW)   state = false;\n\ncontext.set(\"state\", state);\nmsg.payload = state;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 640,
+        "y": 740,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5821b792dc7e2570",
+        "type": "function",
+        "z": "9815eacab722db89",
+        "name": "translate",
+        "func": "msg.payload = !!msg.payload;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 260,
+        "y": 580,
+        "wires": [
+            [
+                "fb0dcb171b599e2d"
+            ]
+        ]
+    }
+]
