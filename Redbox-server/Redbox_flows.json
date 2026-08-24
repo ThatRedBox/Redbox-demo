@@ -1,0 +1,887 @@
+[
+    {
+        "id": "200fa9d6a0337d72",
+        "type": "tab",
+        "label": "Redbox",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "fc95fc9caa5364e5",
+        "type": "devicehub-config",
+        "name": "devicehub.edgeberry.io",
+        "host": "localhost",
+        "port": "8090",
+        "secure": false
+    },
+    {
+        "id": "9d29ee82a1080a1e",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "none",
+        "navigationStyle": "default",
+        "titleBarStyle": "hidden",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "0c6ddb724b9b3e45",
+        "type": "ui-theme",
+        "name": "Redbox theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#eb3a3a",
+            "bgPage": "#1e1e1e",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "e0cebea875c68ec6",
+        "type": "ui-page",
+        "name": "Redbox demo",
+        "ui": "9d29ee82a1080a1e",
+        "path": "/",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "0c6ddb724b9b3e45",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "132c986ec22a160e",
+        "type": "ui-group",
+        "name": "Identify",
+        "page": "e0cebea875c68ec6",
+        "width": "12",
+        "height": 1,
+        "order": 3,
+        "showTitle": false,
+        "className": "",
+        "visible": "false",
+        "disabled": "true",
+        "groupType": "default"
+    },
+    {
+        "id": "5eee5b31a1f02457",
+        "type": "ui-group",
+        "name": "Redbox One",
+        "page": "e0cebea875c68ec6",
+        "width": "6",
+        "height": 1,
+        "order": 1,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "c0bad6a7a6366073",
+        "type": "ui-group",
+        "name": "Redbox Two",
+        "page": "e0cebea875c68ec6",
+        "width": "6",
+        "height": 1,
+        "order": 2,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "db36536cf5d67a90",
+        "type": "devicehub-device",
+        "z": "200fa9d6a0337d72",
+        "name": "",
+        "hub": "fc95fc9caa5364e5",
+        "deviceName": "Freya-vivarium",
+        "x": 580,
+        "y": 780,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "43a24d2f25c964ff",
+        "type": "ui-button",
+        "z": "200fa9d6a0337d72",
+        "group": "132c986ec22a160e",
+        "name": "Identify Freya",
+        "label": "Identify Freya",
+        "order": 1,
+        "width": "2",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "#EB3A3A",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 120,
+        "y": 780,
+        "wires": [
+            [
+                "9cb8e709c2d0da54"
+            ]
+        ]
+    },
+    {
+        "id": "9cb8e709c2d0da54",
+        "type": "function",
+        "z": "200fa9d6a0337d72",
+        "name": "Direct Method formatting",
+        "func": "msg.action = \"callDirectMethod\";\nmsg.methodName = \"identify\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 780,
+        "wires": [
+            [
+                "db36536cf5d67a90"
+            ]
+        ]
+    },
+    {
+        "id": "be4ee87e81f84c1a",
+        "type": "devicehub-device",
+        "z": "200fa9d6a0337d72",
+        "name": "",
+        "hub": "fc95fc9caa5364e5",
+        "deviceName": "Redbox-RPi4",
+        "x": 570,
+        "y": 400,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c7497f2a614ef78b",
+        "type": "ui-button",
+        "z": "200fa9d6a0337d72",
+        "group": "c0bad6a7a6366073",
+        "name": "Identify",
+        "label": "Redbox Two",
+        "order": 1,
+        "width": "0",
+        "height": "0",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "bullhorn",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "#EB3A3A",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 120,
+        "y": 400,
+        "wires": [
+            [
+                "837942a1c7226d62"
+            ]
+        ]
+    },
+    {
+        "id": "837942a1c7226d62",
+        "type": "function",
+        "z": "200fa9d6a0337d72",
+        "name": "Direct Method formatting",
+        "func": "msg.action = \"callDirectMethod\";\nmsg.methodName = \"identify\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 400,
+        "wires": [
+            [
+                "be4ee87e81f84c1a"
+            ]
+        ]
+    },
+    {
+        "id": "2d668acd79f0a749",
+        "type": "comment",
+        "z": "200fa9d6a0337d72",
+        "name": "Redbox Three",
+        "info": "",
+        "x": 90,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "e328bc9c9280eae7",
+        "type": "ui-chart",
+        "z": "200fa9d6a0337d72",
+        "group": "5eee5b31a1f02457",
+        "name": "Analog Chart",
+        "label": "",
+        "order": 3,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "false",
+        "pointRadius": 4,
+        "showLegend": false,
+        "removeOlder": "5",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#e13a3a",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "4",
+        "height": "4",
+        "className": "",
+        "interpolation": "smooth",
+        "x": 550,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d533961b50273685",
+        "type": "devicehub-device",
+        "z": "200fa9d6a0337d72",
+        "name": "",
+        "hub": "fc95fc9caa5364e5",
+        "deviceName": "Redbox-zero",
+        "x": 570,
+        "y": 100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1e0039f0360587ec",
+        "type": "ui-gauge",
+        "z": "200fa9d6a0337d72",
+        "name": "Analog Gauge",
+        "group": "5eee5b31a1f02457",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "2",
+        "height": "3",
+        "gtype": "gauge-34",
+        "gstyle": "rounded",
+        "title": "",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#ffffff",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "150",
+                "color": "#c8c8c8",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "300",
+                "color": "#969696",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "450",
+                "color": "#5a5a5a",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "600",
+                "color": "#1e1e1e",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "768",
+                "color": "#eb3a3a",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "1024",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 560,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "07be3b69fc906835",
+        "type": "comment",
+        "z": "200fa9d6a0337d72",
+        "name": "Redbox One",
+        "info": "",
+        "x": 90,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "251e5cbfcc66f4b0",
+        "type": "ui-button",
+        "z": "200fa9d6a0337d72",
+        "group": "5eee5b31a1f02457",
+        "name": "Identify",
+        "label": "Redbox One",
+        "order": 1,
+        "width": "0",
+        "height": "0",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "bullhorn",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "#EB3A3A",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 120,
+        "y": 100,
+        "wires": [
+            [
+                "63d43968106e8986"
+            ]
+        ]
+    },
+    {
+        "id": "63d43968106e8986",
+        "type": "function",
+        "z": "200fa9d6a0337d72",
+        "name": "Direct Method formatting",
+        "func": "msg.action = \"callDirectMethod\";\nmsg.methodName = \"identify\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 100,
+        "wires": [
+            [
+                "d533961b50273685"
+            ]
+        ]
+    },
+    {
+        "id": "78a3bfa05c8b6112",
+        "type": "ui-chart",
+        "z": "200fa9d6a0337d72",
+        "group": "c0bad6a7a6366073",
+        "name": "Analog Chart",
+        "label": "",
+        "order": 3,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "false",
+        "pointRadius": 4,
+        "showLegend": false,
+        "removeOlder": "15",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#e13a3a",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "4",
+        "height": "4",
+        "className": "",
+        "interpolation": "smooth",
+        "x": 570,
+        "y": 520,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "729e11d73a35c39e",
+        "type": "ui-gauge",
+        "z": "200fa9d6a0337d72",
+        "name": "Analog Gauge",
+        "group": "c0bad6a7a6366073",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "2",
+        "height": "3",
+        "gtype": "gauge-34",
+        "gstyle": "rounded",
+        "title": "",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#ffffff",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "150",
+                "color": "#c8c8c8",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "300",
+                "color": "#969696",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "450",
+                "color": "#5a5a5a",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "600",
+                "color": "#1e1e1e",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "768",
+                "color": "#eb3a3a",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "1024",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 580,
+        "y": 560,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b45163bf0e15ad48",
+        "type": "comment",
+        "z": "200fa9d6a0337d72",
+        "name": "Redbox Two",
+        "info": "",
+        "x": 90,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "1802e1827190bdab",
+        "type": "ui-template",
+        "z": "200fa9d6a0337d72",
+        "group": "",
+        "page": "",
+        "ui": "9d29ee82a1080a1e",
+        "name": "Switch CSS",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": ".redbox-switch .v-selection-control--dirty .v-switch__track {\n    background-color: #EB3A3A !important;\n    opacity: 1 !important;\n}\n\n.redbox-switch .v-selection-control--dirty .v-switch__thumb {\n    background-color: #EB3A3A !important;\n}",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "site:style",
+        "className": "",
+        "x": 1150,
+        "y": 640,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "89e10e6a11789ce0",
+        "type": "ui-switch",
+        "z": "200fa9d6a0337d72",
+        "name": "",
+        "label": "switch",
+        "group": "c0bad6a7a6366073",
+        "order": 4,
+        "width": "2",
+        "height": "1",
+        "passthru": false,
+        "decouple": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 150,
+        "y": 460,
+        "wires": [
+            [
+                "f73920313291c5f1"
+            ]
+        ]
+    },
+    {
+        "id": "62d9ef71250d945d",
+        "type": "devicehub-to-device",
+        "z": "200fa9d6a0337d72",
+        "name": "",
+        "hub": "fc95fc9caa5364e5",
+        "deviceName": "Redbox-RPi4",
+        "topic": "switch",
+        "x": 610,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "f73920313291c5f1",
+        "type": "function",
+        "z": "200fa9d6a0337d72",
+        "name": "Direct Method formatting",
+        "func": "let newmsg = {\n    \"topic\":\"switch\",\n    \"payload\": {\n        \"switch\": msg.payload?true:false\n    }\n}\nreturn newmsg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 460,
+        "wires": [
+            [
+                "62d9ef71250d945d"
+            ]
+        ]
+    },
+    {
+        "id": "7bfcfd2e02db7f96",
+        "type": "devicehub-from-device",
+        "z": "200fa9d6a0337d72",
+        "name": "",
+        "hub": "fc95fc9caa5364e5",
+        "deviceName": "Redbox-zero",
+        "topic": "motion",
+        "x": 150,
+        "y": 160,
+        "wires": [
+            [
+                "af7c2e64593c8e5d"
+            ]
+        ]
+    },
+    {
+        "id": "e1b0795deec0a622",
+        "type": "ui-switch",
+        "z": "200fa9d6a0337d72",
+        "name": "",
+        "label": "Motion",
+        "group": "5eee5b31a1f02457",
+        "order": 4,
+        "width": "2",
+        "height": "1",
+        "passthru": false,
+        "decouple": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 490,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "af7c2e64593c8e5d",
+        "type": "template",
+        "z": "200fa9d6a0337d72",
+        "name": "",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "{{payload.motion}}",
+        "output": "json",
+        "x": 340,
+        "y": 160,
+        "wires": [
+            [
+                "e1b0795deec0a622"
+            ]
+        ]
+    },
+    {
+        "id": "e9ce6cc06515e90b",
+        "type": "devicehub-from-device",
+        "z": "200fa9d6a0337d72",
+        "name": "",
+        "hub": "fc95fc9caa5364e5",
+        "deviceName": "Redbox-zero",
+        "topic": "analog",
+        "x": 150,
+        "y": 240,
+        "wires": [
+            [
+                "785c306d061c9abb"
+            ]
+        ]
+    },
+    {
+        "id": "785c306d061c9abb",
+        "type": "template",
+        "z": "200fa9d6a0337d72",
+        "name": "",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "{{payload.analog}}",
+        "output": "json",
+        "x": 360,
+        "y": 240,
+        "wires": [
+            [
+                "e328bc9c9280eae7",
+                "1e0039f0360587ec"
+            ]
+        ]
+    },
+    {
+        "id": "8775f3342c0b1fc8",
+        "type": "devicehub-from-device",
+        "z": "200fa9d6a0337d72",
+        "name": "",
+        "hub": "fc95fc9caa5364e5",
+        "deviceName": "Redbox-RPi4",
+        "topic": "analog",
+        "x": 170,
+        "y": 540,
+        "wires": [
+            [
+                "3f763a64f0efd57d"
+            ]
+        ]
+    },
+    {
+        "id": "3f763a64f0efd57d",
+        "type": "template",
+        "z": "200fa9d6a0337d72",
+        "name": "",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "{{payload.analog}}",
+        "output": "json",
+        "x": 380,
+        "y": 540,
+        "wires": [
+            [
+                "78a3bfa05c8b6112",
+                "729e11d73a35c39e"
+            ]
+        ]
+    },
+    {
+        "id": "18df2d67405d24c5",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@edgeberry/devicehub-node-red-contrib": "3.1.3",
+            "@flowfuse/node-red-dashboard": "1.30.2"
+        }
+    }
+]
