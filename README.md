@@ -4,6 +4,17 @@ Redbox demo project lorem ipsum dolores si amet ...
 
 ## Wiring the sensors and actuators
 
+### Red[Box] two: Dusk&Motion Switch
+| Port | Module | Comment |
+|------|--------|---------|
+| I2C 1 | Light sensor | |
+| I2C 2 | Display ||
+| A2    | Potentiometer ||
+| D1    | Relay         ||
+| D2    | LED           | Motion indicator |
+| D3    | Motion Sensor (PIR)|
+| D4    | Buzzer | Alarm |
+| D5    | Switch ||
 
 ## Installing the flows
 For each Redbox Device, install its respective flows

@@ -1,0 +1,1672 @@
+[
+    {
+        "id": "9815eacab722db89",
+        "type": "tab",
+        "label": "Dusk",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "c1f7751677b2714f",
+        "type": "tab",
+        "label": "System",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "161ae34be71e4bfc",
+        "type": "ui-base",
+        "name": "Red[box] Demo",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "none",
+        "titleBarStyle": "hidden",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": true
+    },
+    {
+        "id": "cbc8993be583b109",
+        "type": "ui-theme",
+        "name": "Redbox",
+        "colors": {
+            "surface": "#1c1c1c",
+            "primary": "#eb3a3a",
+            "bgPage": "#1c1c1c",
+            "groupBg": "#1c1c1c",
+            "groupOutline": "#1c1c1c"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "60831e241339fdb6",
+        "type": "ui-page",
+        "name": "Motion Detection",
+        "ui": "161ae34be71e4bfc",
+        "path": "/duskmotionswitch",
+        "icon": "motion-sensor",
+        "layout": "grid",
+        "theme": "cbc8993be583b109",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "bd2794ee2a56c9ae",
+        "type": "ui-group",
+        "name": "Monitor",
+        "page": "60831e241339fdb6",
+        "width": "9",
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "512388529e2adf3f",
+        "type": "ui-group",
+        "name": "Settings",
+        "page": "60831e241339fdb6",
+        "width": "3",
+        "height": "3",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "527d1c714bc2e44c",
+        "type": "ui-spacer",
+        "group": "512388529e2adf3f",
+        "name": "spacer",
+        "tooltip": "",
+        "order": 2,
+        "width": 1,
+        "height": 1,
+        "className": ""
+    },
+    {
+        "id": "d02d1b533fa5712c",
+        "type": "ui-spacer",
+        "group": "512388529e2adf3f",
+        "name": "spacer",
+        "tooltip": "",
+        "order": 6,
+        "width": 1,
+        "height": 1,
+        "className": ""
+    },
+    {
+        "id": "e6cd8b56d3da16d7",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Enable Alarm",
+        "info": "",
+        "x": 130,
+        "y": 1280,
+        "wires": []
+    },
+    {
+        "id": "fb0dcb171b599e2d",
+        "type": "ui-switch",
+        "z": "9815eacab722db89",
+        "name": "Enable alarm",
+        "label": "Enable alarm",
+        "group": "512388529e2adf3f",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "decouple": false,
+        "topic": "enable",
+        "topicType": "str",
+        "style": "",
+        "className": "redbox-switch",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "{\"enable\":true}",
+        "onvalueType": "json",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "{\"enable\":false}",
+        "offvalueType": "json",
+        "officon": "",
+        "offcolor": "",
+        "x": 130,
+        "y": 1320,
+        "wires": [
+            [
+                "3088656007e714bb"
+            ]
+        ]
+    },
+    {
+        "id": "3088656007e714bb",
+        "type": "function",
+        "z": "9815eacab722db89",
+        "name": "Alarm enabled passthrough",
+        "func": "// Handle enable/disable settings\nif (msg.topic === \"enable\") {\n    flow.set(\"alarmEnabled\", msg.payload.enable);\n\n    // Set the status of the Node\n    switch(msg.payload.enable){\n        case 1:\n        case \"on\":\n        case true: node.status({ fill: 'green', shape: 'ring', text: 'pass-through' });\n            break;\n        case 0:\n        case \"off\":\n        case false: node.status({ fill: 'gray', shape: 'ring', text: 'blocking signal' });\n            break;\n        default: node.status({ fill: 'gray', shape: 'ring', text: 'Not initialized' });\n            break;\n    }\n    return null;\n}\n\n// Handle the actual signal\n// When the alarm is disabled, off-messages should still pass through\n// while on messages should be blocked.\nif ( (!flow.get(\"alarmEnabled\") && msg.payload?false:true) || flow.get(\"alarmEnabled\")){\n    return msg;\n}",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "node.status({ fill: 'yellow', shape: 'ring', text: 'waiting for input' });",
+        "finalize": "",
+        "libs": [],
+        "x": 640,
+        "y": 1320,
+        "wires": [
+            [
+                "4a345f7c90f58220"
+            ]
+        ]
+    },
+    {
+        "id": "f7d15fd8bef8999d",
+        "type": "rpi-gpio out",
+        "z": "9815eacab722db89",
+        "name": "Digital 4",
+        "pin": "25",
+        "set": true,
+        "level": "0",
+        "freq": "",
+        "out": "out",
+        "bcm": true,
+        "x": 980,
+        "y": 1320,
+        "wires": []
+    },
+    {
+        "id": "5d4e9c1f31c68a74",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Alarm",
+        "info": "",
+        "x": 970,
+        "y": 1280,
+        "wires": []
+    },
+    {
+        "id": "c17937f0d2790be7",
+        "type": "inject",
+        "z": "9815eacab722db89",
+        "name": "Initialize",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "3",
+        "payloadType": "num",
+        "x": 160,
+        "y": 140,
+        "wires": [
+            [
+                "48c149e60ef3b412",
+                "e6f7e5bd2305402f"
+            ]
+        ]
+    },
+    {
+        "id": "48c149e60ef3b412",
+        "type": "i2c out",
+        "z": "9815eacab722db89",
+        "name": "Initialize sensor",
+        "busno": "1",
+        "address": "41",
+        "command": "128",
+        "payload": "payload",
+        "payloadType": "msg",
+        "count": "1",
+        "x": 380,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ae3d5fcac719a40b",
+        "type": "i2c in",
+        "z": "9815eacab722db89",
+        "name": "",
+        "busno": "1",
+        "address": "41",
+        "command": "140",
+        "count": "2",
+        "x": 350,
+        "y": 960,
+        "wires": [
+            [
+                "e633a03c6f1b4b31"
+            ]
+        ]
+    },
+    {
+        "id": "e633a03c6f1b4b31",
+        "type": "function",
+        "z": "9815eacab722db89",
+        "name": "Store CH0",
+        "func": "msg.ch0 = msg.payload[0] | (msg.payload[1] << 8);  // low byte first\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
+        "y": 960,
+        "wires": [
+            [
+                "e28e2ec10b7c743f"
+            ]
+        ]
+    },
+    {
+        "id": "e28e2ec10b7c743f",
+        "type": "i2c in",
+        "z": "9815eacab722db89",
+        "name": "",
+        "busno": "1",
+        "address": "41",
+        "command": "142",
+        "count": "2",
+        "x": 350,
+        "y": 1020,
+        "wires": [
+            [
+                "5e9d8ae844bc3daf"
+            ]
+        ]
+    },
+    {
+        "id": "5e9d8ae844bc3daf",
+        "type": "function",
+        "z": "9815eacab722db89",
+        "name": "Compute light",
+        "func": "const ch0raw = msg.ch0;\nconst ch1raw = msg.payload[0] | (msg.payload[1] << 8);\n\n// Datasheet formula assumes 402 ms and 16x gain.\n// At 1x gain, scale by 16. Set GAIN16 = true if you wrote 0x12 to timing.\nconst GAIN16 = false;\nconst scale = GAIN16 ? 1 : 16;\n\nif (ch0raw >= 65535 || ch1raw >= 65535) {\n    msg.payload = { error: \"saturated\" };\n    return msg;\n}\n\nconst ch0 = ch0raw * scale;\nconst ch1 = ch1raw * scale;\n\nlet lux = 0;\nif (ch0 > 0) {\n    const r = ch1 / ch0;\n    if (r <= 0.50)      lux = 0.0304 * ch0 - 0.062 * ch0 * Math.pow(r, 1.4);\n    else if (r <= 0.61) lux = 0.0224 * ch0 - 0.031 * ch1;\n    else if (r <= 0.80) lux = 0.0128 * ch0 - 0.0153 * ch1;\n    else if (r <= 1.30) lux = 0.00146 * ch0 - 0.00112 * ch1;\n}\nnode.status({ fill: 'green', shape: 'dot', text: Math.max(0, Math.round(lux * 10) / 10)+'Lux' });\nmsg.payload = {\n    lux: Math.max(0, Math.round(lux * 10) / 10),\n    full: ch0raw,\n    infrared: ch1raw,\n    visible: ch0raw - ch1raw\n};\nmsg.topic = \"light\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "node.status({ fill: 'yellow', shape: 'ring', text: 'waiting for input' });",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 1020,
+        "wires": [
+            [
+                "65cfb944c3377ca4",
+                "bb13504aecebafc9",
+                "1ba33483c616fc9a",
+                "5c3eeb56c276011d"
+            ]
+        ]
+    },
+    {
+        "id": "79b4ed2c583859b6",
+        "type": "function",
+        "z": "9815eacab722db89",
+        "name": "Render OLED",
+        "func": "const ADDR = 60;          // 0x3C\nconst W = 128, H = 64;\nconst VALUE_SCALE = 2;    // 3 also fits (max \"40000 LUX\" = 108 px)\n\n// 5x7 font, column bytes, LSB = top row\nconst FONT = {\n  ' ':[0x00,0x00,0x00,0x00,0x00], '.':[0x00,0x60,0x60,0x00,0x00],\n  '-':[0x08,0x08,0x08,0x08,0x08], ':':[0x00,0x36,0x36,0x00,0x00],\n  '/':[0x20,0x10,0x08,0x04,0x02], '%':[0x23,0x13,0x08,0x64,0x62],\n  '°':[0x00,0x06,0x09,0x09,0x06],\n  '0':[0x3E,0x51,0x49,0x45,0x3E], '1':[0x00,0x42,0x7F,0x40,0x00],\n  '2':[0x42,0x61,0x51,0x49,0x46], '3':[0x21,0x41,0x45,0x4B,0x31],\n  '4':[0x18,0x14,0x12,0x7F,0x10], '5':[0x27,0x45,0x45,0x45,0x39],\n  '6':[0x3C,0x4A,0x49,0x49,0x30], '7':[0x01,0x71,0x09,0x05,0x03],\n  '8':[0x36,0x49,0x49,0x49,0x36], '9':[0x06,0x49,0x49,0x29,0x1E],\n  'A':[0x7E,0x11,0x11,0x11,0x7E], 'B':[0x7F,0x49,0x49,0x49,0x36],\n  'C':[0x3E,0x41,0x41,0x41,0x22], 'D':[0x7F,0x41,0x41,0x22,0x1C],\n  'E':[0x7F,0x49,0x49,0x49,0x41], 'F':[0x7F,0x09,0x09,0x09,0x01],\n  'G':[0x3E,0x41,0x49,0x49,0x7A], 'H':[0x7F,0x08,0x08,0x08,0x7F],\n  'I':[0x00,0x41,0x7F,0x41,0x00], 'J':[0x20,0x40,0x41,0x3F,0x01],\n  'K':[0x7F,0x08,0x14,0x22,0x41], 'L':[0x7F,0x40,0x40,0x40,0x40],\n  'M':[0x7F,0x02,0x0C,0x02,0x7F], 'N':[0x7F,0x04,0x08,0x10,0x7F],\n  'O':[0x3E,0x41,0x41,0x41,0x3E], 'P':[0x7F,0x09,0x09,0x09,0x06],\n  'Q':[0x3E,0x41,0x51,0x21,0x5E], 'R':[0x7F,0x09,0x19,0x29,0x46],\n  'S':[0x46,0x49,0x49,0x49,0x31], 'T':[0x01,0x01,0x7F,0x01,0x01],\n  'U':[0x3F,0x40,0x40,0x40,0x3F], 'V':[0x1F,0x20,0x40,0x20,0x1F],\n  'W':[0x3F,0x40,0x38,0x40,0x3F], 'X':[0x63,0x14,0x08,0x14,0x63],\n  'Y':[0x07,0x08,0x70,0x08,0x07], 'Z':[0x61,0x51,0x49,0x45,0x43]\n};\n\nconst fb = new Uint8Array(W * H / 8);\n\nfunction px(x, y) {\n  if (x < 0 || x >= W || y < 0 || y >= H) return;\n  fb[(y >> 3) * W + x] |= 1 << (y & 7);\n}\n\nfunction text(x, y, str, s = 1) {\n  for (const ch of String(str).toUpperCase()) {\n    const g = FONT[ch] || FONT[' '];\n    for (let c = 0; c < 5; c++)\n      for (let r = 0; r < 7; r++)\n        if ((g[c] >> r) & 1)\n          for (let dx = 0; dx < s; dx++)\n            for (let dy = 0; dy < s; dy++)\n              px(x + c * s + dx, y + r * s + dy);\n    x += 6 * s;\n  }\n}\n\nconst textWidth = (str, s = 1) => String(str).length * 6 * s - s;\n\nfunction centered(y, str, s = 1) {\n  text(Math.max(0, Math.floor((W - textWidth(str, s)) / 2)), y, str, s);\n}\n\nfunction rightAligned(y, str, s = 1) {\n  text(W - textWidth(str, s), y, str, s);\n}\n\nfunction hline(y) {\n  for (let x = 0; x < W; x++) px(x, y);\n}\n\n// ---- data ----\nconst d = msg.payload;\nconst threshold = flow.get('threshold');\nconst dusk = flow.get('duskswitch');\n\n// ---- top: main value + unit ----\nconst VALUE_Y = 8;\nif (d.error) {\n  centered(VALUE_Y + 3, d.error);\n} else {\n  const luxStr = d.lux < 100 ? d.lux.toFixed(1) : String(Math.round(d.lux));\n  const unit = 'LUX';\n  const gap = 3;\n  const total = textWidth(luxStr, VALUE_SCALE) + gap + textWidth(unit);\n  const x0 = Math.max(0, Math.floor((W - total) / 2));\n\n  text(x0, VALUE_Y, luxStr, VALUE_SCALE);\n  // unit sits on the baseline of the big value\n  text(x0 + textWidth(luxStr, VALUE_SCALE) + gap, VALUE_Y + 7 * VALUE_SCALE - 7, unit);\n}\n\nhline(29);\n\n// ---- bottom: label left, value right ----\nconst rows = [\n  ['THRESHOLD',   threshold === undefined ? '---' : threshold + ' LUX'],\n  ['DUSK SWITCH', dusk === undefined ? '---' : (dusk ? 'ON' : 'OFF')],\n  // ['ALARM',    flow.get('alarm') ? 'ON' : 'OFF'],\n];\n\nconst ROW_Y = [34, 44, 54];\nrows.slice(0, ROW_Y.length).forEach(([label, value], i) => {\n  text(0, ROW_Y[i], label);\n  rightAligned(ROW_Y[i], value);\n});\n\n// ---- I2C messages ----\nconst out = [];\nconst send = (command, bytes) => out.push({\n  address: ADDR, command, payload: Buffer.from(bytes), bytes: bytes.length\n});\n\n// Init (safe to repeat each frame; recovers the display after a power loss)\nsend(0x00, [0xD5,0x80, 0xA8,0x3F, 0xD3,0x00, 0x40, 0x8D,0x14, 0x20,0x00,\n            0xA1, 0xC8, 0xDA,0x12, 0x81,0xCF, 0xD9,0xF1, 0xDB,0x40,\n            0xA4, 0xA6, 0xAF]);\n// Address window = whole screen\nsend(0x00, [0x21, 0, W - 1, 0x22, 0, 7]);\n// Frame buffer in 32-byte chunks\nfor (let i = 0; i < fb.length; i += 32)\n  send(0x40, fb.subarray(i, i + 32));\n\nreturn [out];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 240,
+        "y": 1740,
+        "wires": [
+            [
+                "518aefe7d6eb5da6"
+            ]
+        ]
+    },
+    {
+        "id": "518aefe7d6eb5da6",
+        "type": "i2c out",
+        "z": "9815eacab722db89",
+        "name": "OLED write",
+        "busno": "1",
+        "address": "60",
+        "command": "",
+        "payload": "payload",
+        "payloadType": "msg",
+        "count": "32",
+        "x": 430,
+        "y": 1740,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "65cfb944c3377ca4",
+        "type": "ui-chart",
+        "z": "9815eacab722db89",
+        "group": "bd2794ee2a56c9ae",
+        "name": "Light intensity Chart",
+        "label": "",
+        "order": 2,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload.visible",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "false",
+        "pointRadius": 4,
+        "showLegend": false,
+        "removeOlder": "15",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#a6a0a0",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "8",
+        "height": "4",
+        "className": "",
+        "interpolation": "smooth",
+        "x": 960,
+        "y": 1120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4b695ba0a0d877f6",
+        "type": "inject",
+        "z": "9815eacab722db89",
+        "name": "Read pulse",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "3",
+        "payloadType": "num",
+        "x": 150,
+        "y": 1060,
+        "wires": [
+            [
+                "ae3d5fcac719a40b",
+                "d02de66f1ae5f49f"
+            ]
+        ]
+    },
+    {
+        "id": "e6f7e5bd2305402f",
+        "type": "i2c scan",
+        "z": "9815eacab722db89",
+        "name": "",
+        "busno": "1",
+        "x": 360,
+        "y": 140,
+        "wires": [
+            [
+                "393961f79bc03fe9",
+                "a79b01c28972f45b"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "2964247da914740f",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Scan for used I2C addresses on the bus",
+        "info": "",
+        "x": 450,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "d02de66f1ae5f49f",
+        "type": "pimcp3008",
+        "z": "9815eacab722db89",
+        "name": "Analog input 2",
+        "dev": "3008",
+        "pin": "2",
+        "dnum": 0,
+        "bus": 0,
+        "x": 380,
+        "y": 1160,
+        "wires": [
+            [
+                "a29c75dd7a4fe319"
+            ]
+        ]
+    },
+    {
+        "id": "a29c75dd7a4fe319",
+        "type": "function",
+        "z": "9815eacab722db89",
+        "name": "Range 0...100",
+        "func": "msg.payload = (msg.payload/1024*300).toFixed(0);\nflow.set('threshold', msg.payload);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 580,
+        "y": 1160,
+        "wires": [
+            [
+                "9ebbbfb7d8b5173f",
+                "65cfb944c3377ca4"
+            ]
+        ]
+    },
+    {
+        "id": "b2e879d916dd5888",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Initialize sensor",
+        "info": "",
+        "x": 380,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "cb6a4a615c1367fa",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Repeatingly read values",
+        "info": "",
+        "x": 160,
+        "y": 880,
+        "wires": []
+    },
+    {
+        "id": "393961f79bc03fe9",
+        "type": "function",
+        "z": "9815eacab722db89",
+        "name": "Check for sensor",
+        "func": "if( msg.payload.indexOf(41) < 0 ){\n    msg.payload = \"Sensor not connected!\"\n    return msg;\n}",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 570,
+        "y": 140,
+        "wires": [
+            [
+                "4b9e7be8a79a9fd8"
+            ]
+        ]
+    },
+    {
+        "id": "4b9e7be8a79a9fd8",
+        "type": "ui-notification",
+        "z": "9815eacab722db89",
+        "ui": "161ae34be71e4bfc",
+        "position": "top right",
+        "colorDefault": false,
+        "color": "#eb3a3a",
+        "displayTime": "",
+        "showCountdown": false,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": false,
+        "className": "",
+        "name": "",
+        "x": 790,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a79b01c28972f45b",
+        "type": "function",
+        "z": "9815eacab722db89",
+        "name": "Check for display",
+        "func": "if( msg.payload.indexOf(60) < 0 ){\n    msg.payload = \"Display not connected!\"\n    return msg;\n}",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 570,
+        "y": 180,
+        "wires": [
+            [
+                "2a4222fdc0210b0d"
+            ]
+        ]
+    },
+    {
+        "id": "2a4222fdc0210b0d",
+        "type": "ui-notification",
+        "z": "9815eacab722db89",
+        "ui": "161ae34be71e4bfc",
+        "position": "top right",
+        "colorDefault": false,
+        "color": "#eb3a3a",
+        "displayTime": "",
+        "showCountdown": false,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": false,
+        "className": "",
+        "name": "",
+        "x": 790,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9ebbbfb7d8b5173f",
+        "type": "ui-text",
+        "z": "9815eacab722db89",
+        "group": "bd2794ee2a56c9ae",
+        "order": 3,
+        "width": "1",
+        "height": "1",
+        "name": "",
+        "label": "Threshold (Lux):",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 940,
+        "y": 1160,
+        "wires": []
+    },
+    {
+        "id": "bb13504aecebafc9",
+        "type": "function",
+        "z": "9815eacab722db89",
+        "name": "Dusk?",
+        "func": "if( msg.payload.visible <= parseInt(flow.get('threshold')) ){\n    msg.payload = 1;\n    flow.set('duskswitch', msg.payload);\n    node.status({ fill: 'green', shape: 'dot', text: 'Dusk' });\n}\nelse{\n    msg.payload = 0;\n    flow.set('duskswitch', msg.payload);\n    node.status({ fill: 'gray', shape: 'ring', text: 'Not dusk' });\n}\nmsg.topic = 'dusk';\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "node.status({ fill: 'yellow', shape: 'ring', text: 'waiting for input' });",
+        "finalize": "",
+        "libs": [],
+        "x": 750,
+        "y": 1020,
+        "wires": [
+            [
+                "59805a375872c054",
+                "80c9d89822eed3b9"
+            ]
+        ]
+    },
+    {
+        "id": "12c933b5f7f273fa",
+        "type": "rpi-gpio out",
+        "z": "9815eacab722db89",
+        "name": "Digital 1",
+        "pin": "12",
+        "set": true,
+        "level": "0",
+        "freq": "",
+        "out": "out",
+        "bcm": true,
+        "x": 980,
+        "y": 1560,
+        "wires": []
+    },
+    {
+        "id": "e24d143e972a45ff",
+        "type": "ui-text",
+        "z": "9815eacab722db89",
+        "group": "512388529e2adf3f",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Lights",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 970,
+        "y": 1620,
+        "wires": []
+    },
+    {
+        "id": "b30b0bf644d79086",
+        "type": "function",
+        "z": "9815eacab722db89",
+        "name": "To text",
+        "func": "msg.payload = msg.payload ? 'ON' : 'OFF';\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 570,
+        "y": 1620,
+        "wires": [
+            [
+                "e24d143e972a45ff"
+            ]
+        ]
+    },
+    {
+        "id": "b162afebfbe1cbd6",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Value from analog input",
+        "info": "",
+        "x": 400,
+        "y": 1120,
+        "wires": []
+    },
+    {
+        "id": "504322b8193c1c6d",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "The sensor for this demo is a TSL2561",
+        "info": "",
+        "x": 450,
+        "y": 920,
+        "wires": []
+    },
+    {
+        "id": "49a76dc21bd2b331",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Initialization",
+        "info": "",
+        "x": 110,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "8a045298a809fdb9",
+        "type": "function",
+        "z": "9815eacab722db89",
+        "name": "Dusk & Motion?",
+        "func": "let newmsg = {\n    topic: \"duskandmotion\",\n    payload: 0\n}\n\n// If the incoming message is the 'dusk' value,\n// store in 'dusk'\nif( msg.topic === 'dusk' ){\n    flow.set('dusk', msg.payload);\n}\n\n// If the incoming message is the 'motion' value,\n// store in 'motion'\nif( msg.topic === 'motion' ){\n    flow.set('motion', msg.payload);\n}\n\n// If it's dusk and there's motion, turn on\nif( flow.get('motion') && flow.get('dusk') ){\n    node.status({ fill: 'green', shape: 'dot', text: 'Dusk & Motion' });\n    newmsg.payload = 1;\n}\nelse{\n    node.status({ fill: 'gray', shape: '', text: '' });\n}\n\nreturn newmsg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "node.status({ fill: 'yellow', shape: 'ring', text: 'waiting for input' });",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 1560,
+        "wires": [
+            [
+                "3088656007e714bb",
+                "b30b0bf644d79086",
+                "24feb4777c615607"
+            ]
+        ]
+    },
+    {
+        "id": "92cfe04ebf577ca9",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Lights relay",
+        "info": "",
+        "x": 990,
+        "y": 1520,
+        "wires": []
+    },
+    {
+        "id": "8824788cfe162a96",
+        "type": "ui-text",
+        "z": "9815eacab722db89",
+        "group": "bd2794ee2a56c9ae",
+        "order": 4,
+        "width": "1",
+        "height": "1",
+        "name": "",
+        "label": "Dusk",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1050,
+        "y": 1000,
+        "wires": []
+    },
+    {
+        "id": "59805a375872c054",
+        "type": "function",
+        "z": "9815eacab722db89",
+        "name": "To text",
+        "func": "msg.payload = msg.payload ? 'Yes' : 'No';\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 910,
+        "y": 1000,
+        "wires": [
+            [
+                "8824788cfe162a96"
+            ]
+        ]
+    },
+    {
+        "id": "35fa824bc31f1aec",
+        "type": "ui-number-input",
+        "z": "9815eacab722db89",
+        "group": "512388529e2adf3f",
+        "name": "",
+        "label": "Lights on time",
+        "order": 3,
+        "width": "1",
+        "height": "1",
+        "topic": "lighsTime",
+        "topicType": "str",
+        "min": 0,
+        "max": "360",
+        "step": 1,
+        "tooltip": "The time (in seconds) how long the lights are turned on after detecting motion",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "spinner": "default",
+        "x": 140,
+        "y": 1420,
+        "wires": [
+            [
+                "ae8de9028d6bb151"
+            ]
+        ]
+    },
+    {
+        "id": "b18f27233b0bc2ff",
+        "type": "ui-dropdown",
+        "z": "9815eacab722db89",
+        "group": "512388529e2adf3f",
+        "name": "Unit selector",
+        "label": "",
+        "tooltip": "",
+        "order": 4,
+        "width": "1",
+        "height": "1",
+        "passthru": false,
+        "multiple": false,
+        "chips": false,
+        "clearable": false,
+        "options": [
+            {
+                "label": "Seconds",
+                "value": 1,
+                "type": "num"
+            },
+            {
+                "label": "Minutes",
+                "value": 60,
+                "type": "num"
+            }
+        ],
+        "payload": "",
+        "topic": "lightsMutliplier",
+        "topicType": "str",
+        "className": "",
+        "typeIsComboBox": false,
+        "msgTrigger": "onClose",
+        "x": 130,
+        "y": 1460,
+        "wires": [
+            [
+                "ae8de9028d6bb151"
+            ]
+        ]
+    },
+    {
+        "id": "a7afdf5a600ad902",
+        "type": "trigger",
+        "z": "9815eacab722db89",
+        "name": "Light Pulse",
+        "op1": "1",
+        "op2": "0",
+        "op1type": "str",
+        "op2type": "str",
+        "duration": "6",
+        "extend": true,
+        "overrideDelay": true,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 810,
+        "y": 1560,
+        "wires": [
+            [
+                "12c933b5f7f273fa"
+            ]
+        ]
+    },
+    {
+        "id": "ae8de9028d6bb151",
+        "type": "function",
+        "z": "9815eacab722db89",
+        "name": "trigger duration",
+        "func": "// If the incoming message is the 'time' value,\n// store in 'lightsTime'\nif( msg.topic === 'lightsTime' ){\n    flow.set('lightsTime', msg.payload);\n}\n\n// If the incoming message is the 'multiplier' value,\n// store in 'lightsMultiplier'\nif( msg.topic === 'lightsMultiplier' ){\n    flow.set('lightsMultiplier', msg.payload);\n}\n\n// Send on the calculated delay time\ndelete msg.payload;\nmsg.delay = parseInt(flow.get('lightsTime'))*parseInt(flow.get('lightsMultiplier'));\n\nnode.status({ fill: 'green', shape: 'dot', text: 'Delay is '+msg.delay+' s' });\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "// Code added here will be run once\n// whenever the node is started.\nnode.status({ fill: 'yellow', shape: 'ring', text: 'waiting for both inputs' });",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 1440,
+        "wires": [
+            [
+                "a7afdf5a600ad902"
+            ]
+        ]
+    },
+    {
+        "id": "ced5fe56b71345b5",
+        "type": "ui-text",
+        "z": "9815eacab722db89",
+        "group": "bd2794ee2a56c9ae",
+        "order": 1,
+        "width": "1",
+        "height": "1",
+        "name": "Light intensity",
+        "label": "Light (Lux)",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 940,
+        "y": 960,
+        "wires": []
+    },
+    {
+        "id": "1ba33483c616fc9a",
+        "type": "function",
+        "z": "9815eacab722db89",
+        "name": "To text",
+        "func": "msg.payload = msg.payload.visible;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 750,
+        "y": 960,
+        "wires": [
+            [
+                "ced5fe56b71345b5"
+            ]
+        ]
+    },
+    {
+        "id": "24feb4777c615607",
+        "type": "switch",
+        "z": "9815eacab722db89",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "1",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "0",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 570,
+        "y": 1560,
+        "wires": [
+            [
+                "a7afdf5a600ad902"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "d91a9ec214906096",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Motion",
+        "info": "",
+        "x": 90,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "4a345f7c90f58220",
+        "type": "function",
+        "z": "9815eacab722db89",
+        "name": "Oscillator",
+        "func": "// 1. Check if the incoming message payload is 1 (Start oscillating)\nif (msg.payload === 1 || msg.payload === true) {\n    // If we are already running, don't start a duplicate timer\n    if (context.get('running') === true) return null;\n    let speed = 75;\n\n    // Set running state to true\n    context.set('running', true);\n    node.status({ fill: 'green', shape: 'dot', text: 'oscillating at '+(1/(2*speed)*1000).toFixed(1)+'hz' });\n    context.set('currentValue', 1); // Start with 1\n    \n    // Define the loops function\n    function toggle() {\n        // If someone set running to false in the meantime, stop the loop\n        if (context.get('running') !== true) return;\n        \n        // Get the current value and flip it (1 to 0, or 0 to 1)\n        let val = context.get('currentValue');\n        val = (val === 1) ? 0 : 1;\n        context.set('currentValue', val);\n        \n        // Send out the flipped value\n        node.send({ payload: val });\n        \n        // Run this function again after a set time\n        let timer = setTimeout(toggle, speed);\n        context.set('timerId', timer);\n    }\n    \n    // Send out the very first '1' immediately\n    msg.payload = 1;\n    node.send(msg);\n    \n    // Start the looping sequence\n    let timer = setTimeout(toggle, speed);\n    context.set('timerId', timer);\n    return null;\n}\n\n// 2. Check if the incoming message payload is 0 (Stop oscillating)\nif (msg.payload === 0 || msg.payload === false) {\n    context.set('running', false);\n    node.status({ fill: 'gray', shape: 'ring', text: 'idle' });\n    \n    // Clear the active timer so it breaks the loop immediately\n    let timerId = context.get('timerId');\n    if (timerId) {\n        clearTimeout(timerId);\n    }\n    \n    // Optional: Send out a final 0 to reset your output system\n    msg.payload = 0;\n    return msg;\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "node.status({ fill: 'gray', shape: 'ring', text: 'idle' });",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 1320,
+        "wires": [
+            [
+                "f7d15fd8bef8999d"
+            ]
+        ]
+    },
+    {
+        "id": "2fe4dd75b35a6047",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Trigger duration settings",
+        "info": "",
+        "x": 160,
+        "y": 1380,
+        "wires": []
+    },
+    {
+        "id": "9b3db8a105ff99d2",
+        "type": "link in",
+        "z": "9815eacab722db89",
+        "name": "Motion",
+        "links": [
+            "8a63cbc5ab96082f"
+        ],
+        "x": 235,
+        "y": 1540,
+        "wires": [
+            [
+                "8a045298a809fdb9"
+            ]
+        ]
+    },
+    {
+        "id": "1731850d422f2524",
+        "type": "link in",
+        "z": "9815eacab722db89",
+        "name": "Dusk",
+        "links": [
+            "80c9d89822eed3b9"
+        ],
+        "x": 235,
+        "y": 1580,
+        "wires": [
+            [
+                "8a045298a809fdb9"
+            ]
+        ]
+    },
+    {
+        "id": "80c9d89822eed3b9",
+        "type": "link out",
+        "z": "9815eacab722db89",
+        "name": "Dusk",
+        "mode": "link",
+        "links": [
+            "1731850d422f2524"
+        ],
+        "x": 875,
+        "y": 1040,
+        "wires": []
+    },
+    {
+        "id": "17f93bc7492625ac",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Dusk & Motion",
+        "info": "",
+        "x": 100,
+        "y": 1240,
+        "wires": []
+    },
+    {
+        "id": "238b7d67fc351315",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Dusk",
+        "info": "",
+        "x": 70,
+        "y": 840,
+        "wires": []
+    },
+    {
+        "id": "3c80ac3212aae3d6",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Motion Detection Indicator",
+        "info": "",
+        "x": 710,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "26614f291aa6d638",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Whenever motion is detected, this indicator will blink",
+        "info": "",
+        "x": 790,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "8211a44b2d7915bd",
+        "type": "function",
+        "z": "9815eacab722db89",
+        "name": "Oscillator",
+        "func": "// 1. Check if the incoming message payload is 1 (Start oscillating)\nif (msg.payload === 1 || msg.payload === true) {\n    // If we are already running, don't start a duplicate timer\n    if (context.get('running') === true) return null;\n    let speed = 200;\n\n    // Set running state to true\n    context.set('running', true);\n    node.status({ fill: 'green', shape: 'dot', text: 'oscillating at '+(1/(2*speed)*1000).toFixed(1)+'hz' });\n    context.set('currentValue', 1); // Start with 1\n    \n    // Define the loops function\n    function toggle() {\n        // If someone set running to false in the meantime, stop the loop\n        if (context.get('running') !== true) return;\n        \n        // Get the current value and flip it (1 to 0, or 0 to 1)\n        let val = context.get('currentValue');\n        val = (val === 1) ? 0 : 1;\n        context.set('currentValue', val);\n        \n        // Send out the flipped value\n        node.send({ payload: val });\n        \n        // Run this function again after a set time\n        let timer = setTimeout(toggle, speed);\n        context.set('timerId', timer);\n    }\n    \n    // Send out the very first '1' immediately\n    msg.payload = 1;\n    node.send(msg);\n    \n    // Start the looping sequence\n    let timer = setTimeout(toggle, speed);\n    context.set('timerId', timer);\n    return null;\n}\n\n// 2. Check if the incoming message payload is 0 (Stop oscillating)\nif (msg.payload === 0 || msg.payload === false) {\n    context.set('running', false);\n    node.status({ fill: 'gray', shape: 'ring', text: 'idle' });\n    \n    // Clear the active timer so it breaks the loop immediately\n    let timerId = context.get('timerId');\n    if (timerId) {\n        clearTimeout(timerId);\n    }\n    \n    // Optional: Send out a final 0 to reset your output system\n    msg.payload = 0;\n    return msg;\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "node.status({ fill: 'gray', shape: 'ring', text: 'idle' });",
+        "finalize": "",
+        "libs": [],
+        "x": 660,
+        "y": 480,
+        "wires": [
+            [
+                "75294e5ae034b427"
+            ]
+        ]
+    },
+    {
+        "id": "75294e5ae034b427",
+        "type": "rpi-gpio out",
+        "z": "9815eacab722db89",
+        "name": "Digital 2",
+        "pin": "21",
+        "set": true,
+        "level": "0",
+        "freq": "",
+        "out": "out",
+        "bcm": true,
+        "x": 820,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "f5b8509a4abefdf7",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Motion Detection Chart",
+        "info": "",
+        "x": 700,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "a9e7d4395434a8dc",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Motion Detection values visualized on the dashboard",
+        "info": "",
+        "x": 790,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "3cbe50d0aa01d4c6",
+        "type": "function",
+        "z": "9815eacab722db89",
+        "name": "Repeat last msg",
+        "func": "// Simply overwrite the stored message with the new one\ncontext.set('lastMsg', msg);\n\n// Return null so the original message isn't sent instantly out-of-sync\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "// Initialize the message storage\ncontext.set('lastMsg', null);\n\n// Start the 1-second interval loop\nconst intervalId = setInterval(() => {\n    const msgToRepeat = context.get('lastMsg');\n    if (msgToRepeat) {\n        // Safely clone and send the message downstream\n        node.send(RED.util.cloneMessage(msgToRepeat));\n    }\n}, 1000); // 1000ms = 1 second\n\n// Save the loop ID so we can clean it up later\ncontext.set('intervalId', intervalId);",
+        "finalize": "// Stop the background loop on redeploy\nconst intervalId = context.get('intervalId');\nif (intervalId) {\n    clearInterval(intervalId);\n    context.set('intervalId', null);\n}",
+        "libs": [],
+        "x": 680,
+        "y": 640,
+        "wires": [
+            [
+                "b567799a5b45bd38"
+            ]
+        ]
+    },
+    {
+        "id": "b567799a5b45bd38",
+        "type": "ui-chart",
+        "z": "9815eacab722db89",
+        "group": "bd2794ee2a56c9ae",
+        "name": "Motion Chart",
+        "label": "",
+        "order": 6,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "1",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "false",
+        "pointRadius": 4,
+        "showLegend": false,
+        "removeOlder": "15",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#eb3a3a",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "8",
+        "height": "2",
+        "className": "",
+        "interpolation": "step",
+        "x": 910,
+        "y": 640,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7c531b5a6cd2aaa3",
+        "type": "ui-text",
+        "z": "9815eacab722db89",
+        "group": "bd2794ee2a56c9ae",
+        "order": 5,
+        "width": "1",
+        "height": "3",
+        "name": "",
+        "label": "Motion Detected",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 920,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "7adae4f407a5a83c",
+        "type": "function",
+        "z": "9815eacab722db89",
+        "name": "To text",
+        "func": "msg.payload = msg.payload ? 'Yes' : 'No';\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 650,
+        "y": 680,
+        "wires": [
+            [
+                "7c531b5a6cd2aaa3"
+            ]
+        ]
+    },
+    {
+        "id": "061933d9de1492c2",
+        "type": "template",
+        "z": "9815eacab722db89",
+        "name": "Motion Topic",
+        "field": "topic",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "motion",
+        "output": "str",
+        "x": 330,
+        "y": 480,
+        "wires": [
+            [
+                "8211a44b2d7915bd",
+                "3cbe50d0aa01d4c6",
+                "7adae4f407a5a83c",
+                "8a63cbc5ab96082f"
+            ]
+        ]
+    },
+    {
+        "id": "8a63cbc5ab96082f",
+        "type": "link out",
+        "z": "9815eacab722db89",
+        "name": "Motion",
+        "mode": "link",
+        "links": [
+            "9b3db8a105ff99d2"
+        ],
+        "x": 615,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "ed547fbcbd98f867",
+        "type": "rpi-gpio in",
+        "z": "9815eacab722db89",
+        "name": "Digital 3",
+        "pin": "13",
+        "intype": "tri",
+        "debounce": "25",
+        "read": true,
+        "bcm": true,
+        "x": 140,
+        "y": 480,
+        "wires": [
+            [
+                "061933d9de1492c2"
+            ]
+        ]
+    },
+    {
+        "id": "01a039e22c95e2e4",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Motion sensor",
+        "info": "",
+        "x": 150,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "f0d2d9cf5ffe2f5a",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Motion Signal link",
+        "info": "",
+        "x": 720,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "fc3e8c5ce12bf296",
+        "type": "link in",
+        "z": "9815eacab722db89",
+        "name": "OLED",
+        "links": [
+            "5c3eeb56c276011d"
+        ],
+        "x": 95,
+        "y": 1740,
+        "wires": [
+            [
+                "79b4ed2c583859b6"
+            ]
+        ]
+    },
+    {
+        "id": "5c3eeb56c276011d",
+        "type": "link out",
+        "z": "9815eacab722db89",
+        "name": "link out 1",
+        "mode": "link",
+        "links": [
+            "fc3e8c5ce12bf296"
+        ],
+        "x": 715,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "677dcae7926c965b",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Dusk Signal link",
+        "info": "",
+        "x": 980,
+        "y": 1040,
+        "wires": []
+    },
+    {
+        "id": "3af344b8ac85bc9b",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Motion Signal link",
+        "info": "",
+        "x": 140,
+        "y": 1540,
+        "wires": []
+    },
+    {
+        "id": "291072ae3b624514",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "Dusk Signal link",
+        "info": "",
+        "x": 140,
+        "y": 1580,
+        "wires": []
+    },
+    {
+        "id": "b0fdadd5a29ed1c2",
+        "type": "comment",
+        "z": "9815eacab722db89",
+        "name": "OLED display",
+        "info": "",
+        "x": 110,
+        "y": 1700,
+        "wires": []
+    },
+    {
+        "id": "cc78b2114f2c8a40",
+        "type": "edgeberry_device_device",
+        "z": "c1f7751677b2714f",
+        "name": "",
+        "x": 290,
+        "y": 100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d92ba1048dfd95f4",
+        "type": "inject",
+        "z": "c1f7751677b2714f",
+        "name": "App info",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "info",
+        "payload": "{\"name\":\"Freya\",\"version\":\"v0.4.0\",\"description\":\"Node-RED on Redbox\",\"routes\":[{\"label\":\"Dashboard\",\"path\":\"/dashboard\",\"icon\":\"fa-chart-line\",\"default\":true},{\"label\":\"Editor\",\"icon\":\"fa-pencil\",\"path\":\"/editor\"},{\"label\":\"Repository\",\"path\":\"https://github.com/ThatRedBox\",\"icon\":\"fa-brands fa-github\",\"target\":\"tab\"}]}",
+        "payloadType": "json",
+        "x": 140,
+        "y": 100,
+        "wires": [
+            [
+                "cc78b2114f2c8a40"
+            ]
+        ]
+    },
+    {
+        "id": "3b7c3b74d283b2e5",
+        "type": "edgeberry_device_status",
+        "z": "c1f7751677b2714f",
+        "name": "",
+        "section": "all",
+        "onlyOnChange": true,
+        "x": 290,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "860df50ecfb8fc22",
+        "type": "inject",
+        "z": "c1f7751677b2714f",
+        "name": "App status",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "status",
+        "payload": "{\"level\":\"ok\"}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 180,
+        "wires": [
+            [
+                "3b7c3b74d283b2e5"
+            ]
+        ]
+    },
+    {
+        "id": "36c190767da4b5af",
+        "type": "comment",
+        "z": "c1f7751677b2714f",
+        "name": "Edgeberry Platform",
+        "info": "",
+        "x": 130,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "213736a4f709103f",
+        "type": "ui-template",
+        "z": "c1f7751677b2714f",
+        "group": "",
+        "page": "",
+        "ui": "161ae34be71e4bfc",
+        "name": "Switch color",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": ".redbox-switch .v-selection-control--dirty .v-switch__track {\n    background-color: #EB3A3A !important;\n    opacity: 1 !important;\n}\n\n.redbox-switch .v-selection-control--dirty .v-switch__thumb {\n    background-color: #EB3A3A !important;\n}",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "site:style",
+        "className": "",
+        "x": 110,
+        "y": 340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d2bb56ab943941e8",
+        "type": "edgeberry_device_status",
+        "z": "c1f7751677b2714f",
+        "name": "Status alarm",
+        "section": "all",
+        "onlyOnChange": true,
+        "x": 630,
+        "y": 260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3292ec84e5a97d0a",
+        "type": "function",
+        "z": "c1f7751677b2714f",
+        "name": "to status",
+        "func": "let statusmsg = {}\n\nif( msg.payload > 0 ){\n    statusmsg.topic = \"status\";\n    statusmsg.payload = {\n        \"level\":\"emergency\",\n        \"message\": \"Motion detected!\"\n    }\n}\nelse {\n    statusmsg.topic = \"status\";\n    statusmsg.payload = {\n        \"level\":\"ok\"\n    }\n}\nreturn statusmsg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 260,
+        "wires": [
+            [
+                "d2bb56ab943941e8"
+            ]
+        ]
+    },
+    {
+        "id": "a814db9171b00b2e",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.30.2",
+            "node-red-node-pi-gpio": "2.0.7",
+            "node-red-contrib-i2c": "0.9.0",
+            "node-red-node-pi-mcp3008": "0.6.0",
+            "@edgeberry/device-node-red-contrib": "3.8.6"
+        }
+    }
+]
